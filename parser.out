@@ -1,0 +1,543 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> directives statements
+Rule 2     directives -> directive
+Rule 3     directives -> directives directive
+Rule 4     directives -> <empty>
+Rule 5     directive -> INCLUDE HEADER
+Rule 6     statements -> statement
+Rule 7     statements -> statements statement
+Rule 8     statements -> <empty>
+Rule 9     statement -> INT ID EQUALS expression SEMI
+Rule 10    expression -> NUMBER
+Rule 11    expression -> ID
+Rule 12    expression -> ID PLUS ID
+Rule 13    expression -> ID PLUS NUMBER
+Rule 14    expression -> ID MINUS ID
+Rule 15    expression -> ID MINUS NUMBER
+Rule 16    statement -> IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE
+Rule 17    statement -> INT MAIN LPAREN RPAREN LBRACE statements RBRACE
+Rule 18    statement -> PRINTF LPAREN STRING COMMA ID RPAREN SEMI
+
+Terminals, with rules where they appear
+
+COMMA                : 18
+EQUALS               : 9
+HEADER               : 5
+ID                   : 9 11 12 12 13 14 14 15 16 18
+IF                   : 16
+INCLUDE              : 5
+INT                  : 9 17
+LBRACE               : 16 17
+LESS                 : 16
+LPAREN               : 16 17 18
+MAIN                 : 17
+MINUS                : 14 15
+NUMBER               : 10 13 15 16
+PLUS                 : 12 13
+PRINTF               : 18
+RBRACE               : 16 17
+RPAREN               : 16 17 18
+SEMI                 : 9 18
+STRING               : 18
+error                : 
+
+Nonterminals, with rules where they appear
+
+directive            : 2 3
+directives           : 1 3
+expression           : 9
+program              : 0
+statement            : 6 7
+statements           : 1 7 16 17
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . directives statements
+    (2) directives -> . directive
+    (3) directives -> . directives directive
+    (4) directives -> .
+    (5) directive -> . INCLUDE HEADER
+
+  ! shift/reduce conflict for INCLUDE resolved as shift
+    INT             reduce using rule 4 (directives -> .)
+    IF              reduce using rule 4 (directives -> .)
+    PRINTF          reduce using rule 4 (directives -> .)
+    $end            reduce using rule 4 (directives -> .)
+    INCLUDE         shift and go to state 4
+
+  ! INCLUDE         [ reduce using rule 4 (directives -> .) ]
+
+    program                        shift and go to state 1
+    directives                     shift and go to state 2
+    directive                      shift and go to state 3
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> directives . statements
+    (3) directives -> directives . directive
+    (6) statements -> . statement
+    (7) statements -> . statements statement
+    (8) statements -> .
+    (5) directive -> . INCLUDE HEADER
+    (9) statement -> . INT ID EQUALS expression SEMI
+    (16) statement -> . IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE
+    (17) statement -> . INT MAIN LPAREN RPAREN LBRACE statements RBRACE
+    (18) statement -> . PRINTF LPAREN STRING COMMA ID RPAREN SEMI
+
+  ! shift/reduce conflict for INT resolved as shift
+  ! shift/reduce conflict for IF resolved as shift
+  ! shift/reduce conflict for PRINTF resolved as shift
+    $end            reduce using rule 8 (statements -> .)
+    INCLUDE         shift and go to state 4
+    INT             shift and go to state 8
+    IF              shift and go to state 9
+    PRINTF          shift and go to state 10
+
+  ! INT             [ reduce using rule 8 (statements -> .) ]
+  ! IF              [ reduce using rule 8 (statements -> .) ]
+  ! PRINTF          [ reduce using rule 8 (statements -> .) ]
+
+    statements                     shift and go to state 5
+    directive                      shift and go to state 6
+    statement                      shift and go to state 7
+
+state 3
+
+    (2) directives -> directive .
+
+    INCLUDE         reduce using rule 2 (directives -> directive .)
+    INT             reduce using rule 2 (directives -> directive .)
+    IF              reduce using rule 2 (directives -> directive .)
+    PRINTF          reduce using rule 2 (directives -> directive .)
+    $end            reduce using rule 2 (directives -> directive .)
+
+
+state 4
+
+    (5) directive -> INCLUDE . HEADER
+
+    HEADER          shift and go to state 11
+
+
+state 5
+
+    (1) program -> directives statements .
+    (7) statements -> statements . statement
+    (9) statement -> . INT ID EQUALS expression SEMI
+    (16) statement -> . IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE
+    (17) statement -> . INT MAIN LPAREN RPAREN LBRACE statements RBRACE
+    (18) statement -> . PRINTF LPAREN STRING COMMA ID RPAREN SEMI
+
+    $end            reduce using rule 1 (program -> directives statements .)
+    INT             shift and go to state 8
+    IF              shift and go to state 9
+    PRINTF          shift and go to state 10
+
+    statement                      shift and go to state 12
+
+state 6
+
+    (3) directives -> directives directive .
+
+    INCLUDE         reduce using rule 3 (directives -> directives directive .)
+    INT             reduce using rule 3 (directives -> directives directive .)
+    IF              reduce using rule 3 (directives -> directives directive .)
+    PRINTF          reduce using rule 3 (directives -> directives directive .)
+    $end            reduce using rule 3 (directives -> directives directive .)
+
+
+state 7
+
+    (6) statements -> statement .
+
+    INT             reduce using rule 6 (statements -> statement .)
+    IF              reduce using rule 6 (statements -> statement .)
+    PRINTF          reduce using rule 6 (statements -> statement .)
+    $end            reduce using rule 6 (statements -> statement .)
+    RBRACE          reduce using rule 6 (statements -> statement .)
+
+
+state 8
+
+    (9) statement -> INT . ID EQUALS expression SEMI
+    (17) statement -> INT . MAIN LPAREN RPAREN LBRACE statements RBRACE
+
+    ID              shift and go to state 13
+    MAIN            shift and go to state 14
+
+
+state 9
+
+    (16) statement -> IF . LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE
+
+    LPAREN          shift and go to state 15
+
+
+state 10
+
+    (18) statement -> PRINTF . LPAREN STRING COMMA ID RPAREN SEMI
+
+    LPAREN          shift and go to state 16
+
+
+state 11
+
+    (5) directive -> INCLUDE HEADER .
+
+    INCLUDE         reduce using rule 5 (directive -> INCLUDE HEADER .)
+    INT             reduce using rule 5 (directive -> INCLUDE HEADER .)
+    IF              reduce using rule 5 (directive -> INCLUDE HEADER .)
+    PRINTF          reduce using rule 5 (directive -> INCLUDE HEADER .)
+    $end            reduce using rule 5 (directive -> INCLUDE HEADER .)
+
+
+state 12
+
+    (7) statements -> statements statement .
+
+    INT             reduce using rule 7 (statements -> statements statement .)
+    IF              reduce using rule 7 (statements -> statements statement .)
+    PRINTF          reduce using rule 7 (statements -> statements statement .)
+    $end            reduce using rule 7 (statements -> statements statement .)
+    RBRACE          reduce using rule 7 (statements -> statements statement .)
+
+
+state 13
+
+    (9) statement -> INT ID . EQUALS expression SEMI
+
+    EQUALS          shift and go to state 17
+
+
+state 14
+
+    (17) statement -> INT MAIN . LPAREN RPAREN LBRACE statements RBRACE
+
+    LPAREN          shift and go to state 18
+
+
+state 15
+
+    (16) statement -> IF LPAREN . ID LESS NUMBER RPAREN LBRACE statements RBRACE
+
+    ID              shift and go to state 19
+
+
+state 16
+
+    (18) statement -> PRINTF LPAREN . STRING COMMA ID RPAREN SEMI
+
+    STRING          shift and go to state 20
+
+
+state 17
+
+    (9) statement -> INT ID EQUALS . expression SEMI
+    (10) expression -> . NUMBER
+    (11) expression -> . ID
+    (12) expression -> . ID PLUS ID
+    (13) expression -> . ID PLUS NUMBER
+    (14) expression -> . ID MINUS ID
+    (15) expression -> . ID MINUS NUMBER
+
+    NUMBER          shift and go to state 23
+    ID              shift and go to state 21
+
+    expression                     shift and go to state 22
+
+state 18
+
+    (17) statement -> INT MAIN LPAREN . RPAREN LBRACE statements RBRACE
+
+    RPAREN          shift and go to state 24
+
+
+state 19
+
+    (16) statement -> IF LPAREN ID . LESS NUMBER RPAREN LBRACE statements RBRACE
+
+    LESS            shift and go to state 25
+
+
+state 20
+
+    (18) statement -> PRINTF LPAREN STRING . COMMA ID RPAREN SEMI
+
+    COMMA           shift and go to state 26
+
+
+state 21
+
+    (11) expression -> ID .
+    (12) expression -> ID . PLUS ID
+    (13) expression -> ID . PLUS NUMBER
+    (14) expression -> ID . MINUS ID
+    (15) expression -> ID . MINUS NUMBER
+
+    SEMI            reduce using rule 11 (expression -> ID .)
+    PLUS            shift and go to state 27
+    MINUS           shift and go to state 28
+
+
+state 22
+
+    (9) statement -> INT ID EQUALS expression . SEMI
+
+    SEMI            shift and go to state 29
+
+
+state 23
+
+    (10) expression -> NUMBER .
+
+    SEMI            reduce using rule 10 (expression -> NUMBER .)
+
+
+state 24
+
+    (17) statement -> INT MAIN LPAREN RPAREN . LBRACE statements RBRACE
+
+    LBRACE          shift and go to state 30
+
+
+state 25
+
+    (16) statement -> IF LPAREN ID LESS . NUMBER RPAREN LBRACE statements RBRACE
+
+    NUMBER          shift and go to state 31
+
+
+state 26
+
+    (18) statement -> PRINTF LPAREN STRING COMMA . ID RPAREN SEMI
+
+    ID              shift and go to state 32
+
+
+state 27
+
+    (12) expression -> ID PLUS . ID
+    (13) expression -> ID PLUS . NUMBER
+
+    ID              shift and go to state 33
+    NUMBER          shift and go to state 34
+
+
+state 28
+
+    (14) expression -> ID MINUS . ID
+    (15) expression -> ID MINUS . NUMBER
+
+    ID              shift and go to state 35
+    NUMBER          shift and go to state 36
+
+
+state 29
+
+    (9) statement -> INT ID EQUALS expression SEMI .
+
+    INT             reduce using rule 9 (statement -> INT ID EQUALS expression SEMI .)
+    IF              reduce using rule 9 (statement -> INT ID EQUALS expression SEMI .)
+    PRINTF          reduce using rule 9 (statement -> INT ID EQUALS expression SEMI .)
+    $end            reduce using rule 9 (statement -> INT ID EQUALS expression SEMI .)
+    RBRACE          reduce using rule 9 (statement -> INT ID EQUALS expression SEMI .)
+
+
+state 30
+
+    (17) statement -> INT MAIN LPAREN RPAREN LBRACE . statements RBRACE
+    (6) statements -> . statement
+    (7) statements -> . statements statement
+    (8) statements -> .
+    (9) statement -> . INT ID EQUALS expression SEMI
+    (16) statement -> . IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE
+    (17) statement -> . INT MAIN LPAREN RPAREN LBRACE statements RBRACE
+    (18) statement -> . PRINTF LPAREN STRING COMMA ID RPAREN SEMI
+
+  ! shift/reduce conflict for INT resolved as shift
+  ! shift/reduce conflict for IF resolved as shift
+  ! shift/reduce conflict for PRINTF resolved as shift
+    RBRACE          reduce using rule 8 (statements -> .)
+    INT             shift and go to state 8
+    IF              shift and go to state 9
+    PRINTF          shift and go to state 10
+
+  ! INT             [ reduce using rule 8 (statements -> .) ]
+  ! IF              [ reduce using rule 8 (statements -> .) ]
+  ! PRINTF          [ reduce using rule 8 (statements -> .) ]
+
+    statements                     shift and go to state 37
+    statement                      shift and go to state 7
+
+state 31
+
+    (16) statement -> IF LPAREN ID LESS NUMBER . RPAREN LBRACE statements RBRACE
+
+    RPAREN          shift and go to state 38
+
+
+state 32
+
+    (18) statement -> PRINTF LPAREN STRING COMMA ID . RPAREN SEMI
+
+    RPAREN          shift and go to state 39
+
+
+state 33
+
+    (12) expression -> ID PLUS ID .
+
+    SEMI            reduce using rule 12 (expression -> ID PLUS ID .)
+
+
+state 34
+
+    (13) expression -> ID PLUS NUMBER .
+
+    SEMI            reduce using rule 13 (expression -> ID PLUS NUMBER .)
+
+
+state 35
+
+    (14) expression -> ID MINUS ID .
+
+    SEMI            reduce using rule 14 (expression -> ID MINUS ID .)
+
+
+state 36
+
+    (15) expression -> ID MINUS NUMBER .
+
+    SEMI            reduce using rule 15 (expression -> ID MINUS NUMBER .)
+
+
+state 37
+
+    (17) statement -> INT MAIN LPAREN RPAREN LBRACE statements . RBRACE
+    (7) statements -> statements . statement
+    (9) statement -> . INT ID EQUALS expression SEMI
+    (16) statement -> . IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE
+    (17) statement -> . INT MAIN LPAREN RPAREN LBRACE statements RBRACE
+    (18) statement -> . PRINTF LPAREN STRING COMMA ID RPAREN SEMI
+
+    RBRACE          shift and go to state 40
+    INT             shift and go to state 8
+    IF              shift and go to state 9
+    PRINTF          shift and go to state 10
+
+    statement                      shift and go to state 12
+
+state 38
+
+    (16) statement -> IF LPAREN ID LESS NUMBER RPAREN . LBRACE statements RBRACE
+
+    LBRACE          shift and go to state 41
+
+
+state 39
+
+    (18) statement -> PRINTF LPAREN STRING COMMA ID RPAREN . SEMI
+
+    SEMI            shift and go to state 42
+
+
+state 40
+
+    (17) statement -> INT MAIN LPAREN RPAREN LBRACE statements RBRACE .
+
+    INT             reduce using rule 17 (statement -> INT MAIN LPAREN RPAREN LBRACE statements RBRACE .)
+    IF              reduce using rule 17 (statement -> INT MAIN LPAREN RPAREN LBRACE statements RBRACE .)
+    PRINTF          reduce using rule 17 (statement -> INT MAIN LPAREN RPAREN LBRACE statements RBRACE .)
+    $end            reduce using rule 17 (statement -> INT MAIN LPAREN RPAREN LBRACE statements RBRACE .)
+    RBRACE          reduce using rule 17 (statement -> INT MAIN LPAREN RPAREN LBRACE statements RBRACE .)
+
+
+state 41
+
+    (16) statement -> IF LPAREN ID LESS NUMBER RPAREN LBRACE . statements RBRACE
+    (6) statements -> . statement
+    (7) statements -> . statements statement
+    (8) statements -> .
+    (9) statement -> . INT ID EQUALS expression SEMI
+    (16) statement -> . IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE
+    (17) statement -> . INT MAIN LPAREN RPAREN LBRACE statements RBRACE
+    (18) statement -> . PRINTF LPAREN STRING COMMA ID RPAREN SEMI
+
+  ! shift/reduce conflict for INT resolved as shift
+  ! shift/reduce conflict for IF resolved as shift
+  ! shift/reduce conflict for PRINTF resolved as shift
+    RBRACE          reduce using rule 8 (statements -> .)
+    INT             shift and go to state 8
+    IF              shift and go to state 9
+    PRINTF          shift and go to state 10
+
+  ! INT             [ reduce using rule 8 (statements -> .) ]
+  ! IF              [ reduce using rule 8 (statements -> .) ]
+  ! PRINTF          [ reduce using rule 8 (statements -> .) ]
+
+    statements                     shift and go to state 43
+    statement                      shift and go to state 7
+
+state 42
+
+    (18) statement -> PRINTF LPAREN STRING COMMA ID RPAREN SEMI .
+
+    INT             reduce using rule 18 (statement -> PRINTF LPAREN STRING COMMA ID RPAREN SEMI .)
+    IF              reduce using rule 18 (statement -> PRINTF LPAREN STRING COMMA ID RPAREN SEMI .)
+    PRINTF          reduce using rule 18 (statement -> PRINTF LPAREN STRING COMMA ID RPAREN SEMI .)
+    $end            reduce using rule 18 (statement -> PRINTF LPAREN STRING COMMA ID RPAREN SEMI .)
+    RBRACE          reduce using rule 18 (statement -> PRINTF LPAREN STRING COMMA ID RPAREN SEMI .)
+
+
+state 43
+
+    (16) statement -> IF LPAREN ID LESS NUMBER RPAREN LBRACE statements . RBRACE
+    (7) statements -> statements . statement
+    (9) statement -> . INT ID EQUALS expression SEMI
+    (16) statement -> . IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE
+    (17) statement -> . INT MAIN LPAREN RPAREN LBRACE statements RBRACE
+    (18) statement -> . PRINTF LPAREN STRING COMMA ID RPAREN SEMI
+
+    RBRACE          shift and go to state 44
+    INT             shift and go to state 8
+    IF              shift and go to state 9
+    PRINTF          shift and go to state 10
+
+    statement                      shift and go to state 12
+
+state 44
+
+    (16) statement -> IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE .
+
+    INT             reduce using rule 16 (statement -> IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE .)
+    IF              reduce using rule 16 (statement -> IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE .)
+    PRINTF          reduce using rule 16 (statement -> IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE .)
+    $end            reduce using rule 16 (statement -> IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE .)
+    RBRACE          reduce using rule 16 (statement -> IF LPAREN ID LESS NUMBER RPAREN LBRACE statements RBRACE .)
+
+WARNING: 
+WARNING: Conflicts:
+WARNING: 
+WARNING: shift/reduce conflict for INCLUDE in state 0 resolved as shift
+WARNING: shift/reduce conflict for INT in state 2 resolved as shift
+WARNING: shift/reduce conflict for IF in state 2 resolved as shift
+WARNING: shift/reduce conflict for PRINTF in state 2 resolved as shift
+WARNING: shift/reduce conflict for INT in state 30 resolved as shift
+WARNING: shift/reduce conflict for IF in state 30 resolved as shift
+WARNING: shift/reduce conflict for PRINTF in state 30 resolved as shift
+WARNING: shift/reduce conflict for INT in state 41 resolved as shift
+WARNING: shift/reduce conflict for IF in state 41 resolved as shift
+WARNING: shift/reduce conflict for PRINTF in state 41 resolved as shift

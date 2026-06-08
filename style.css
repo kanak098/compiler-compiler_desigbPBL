@@ -1,0 +1,224 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(110, 168, 254, 0.32), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(111, 66, 193, 0.28), transparent 30%),
+        linear-gradient(135deg, #0f172a, #111827 45%, #1e293b 100%);
+    color: #e5eefc;
+}
+
+.page-shell {
+    min-height: 100vh;
+}
+
+.hero-card,
+.glass-card {
+    background: rgba(15, 23, 42, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.35);
+    backdrop-filter: blur(14px);
+}
+
+.hero-card {
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.hero-copy h1,
+.section-title h2 {
+    margin: 0;
+    color: #f8fbff;
+}
+
+.hero-copy h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(96, 165, 250, 0.15);
+    color: #93c5fd;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.hero-text,
+.section-title p,
+.feature-list li,
+.empty-state,
+.result-panel p {
+    color: #cbd5e1;
+}
+
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.badge-chip {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 0.92rem;
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+    gap: 1rem;
+    min-width: 240px;
+}
+
+.stat-card {
+    padding: 1.1rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.07);
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #60a5fa;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+}
+
+.glass-card {
+    padding: 1.5rem;
+}
+
+.section-title {
+    margin-bottom: 1.25rem;
+}
+
+.section-title p {
+    margin: 0.45rem 0 0;
+}
+
+.form-label {
+    color: #dbeafe;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    padding: 0.9rem 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 0.2rem rgba(96, 165, 250, 0.2);
+    background: rgba(15, 23, 42, 0.9);
+    color: #fff;
+}
+
+.code-input,
+pre {
+    font-family: "Consolas", "Courier New", monospace;
+}
+
+.code-input::placeholder {
+    color: #94a3b8;
+}
+
+.action-row {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 14px;
+    padding: 0.9rem 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    box-shadow: 0 14px 30px rgba(59, 130, 246, 0.28);
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.feature-list {
+    padding-left: 1.2rem;
+    margin: 0;
+}
+
+.feature-list li {
+    margin-bottom: 0.75rem;
+}
+
+.output-card pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-radius: 16px;
+    padding: 1rem;
+    background: rgba(2, 6, 23, 0.55);
+    color: #e2e8f0;
+}
+
+.result-panel,
+.empty-state {
+    border-radius: 18px;
+    padding: 1rem;
+}
+
+.success-panel {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.error-panel {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.22);
+}
+
+.empty-state {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed rgba(148, 163, 184, 0.25);
+}
+
+.panel-label {
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #bfdbfe;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+@media (max-width: 991px) {
+    .hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-stats {
+        width: 100%;
+    }
+}
